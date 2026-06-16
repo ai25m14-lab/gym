@@ -1,0 +1,170 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Theme tokens — RGB triplets consumed by tailwind.config.js
+   ============================================================ */
+@layer base {
+  :root {
+    --bg: 246 247 251;
+    --surface: 255 255 255;
+    --surface-2: 241 244 250;
+    --line: 224 229 240;
+    --content: 17 24 39;
+    --muted: 100 116 139;
+
+    --primary: 99 102 241;
+    --primary-fg: 255 255 255;
+    --accent: 168 85 247;
+
+    --success: 22 163 74;
+    --warning: 202 138 4;
+    --danger: 220 38 38;
+  }
+
+  .dark {
+    --bg: 8 11 23;
+    --surface: 17 22 38;
+    --surface-2: 24 31 51;
+    --line: 38 47 71;
+    --content: 236 240 248;
+    --muted: 148 163 184;
+
+    --primary: 129 140 248;
+    --primary-fg: 12 16 30;
+    --accent: 192 132 252;
+
+    --success: 52 211 153;
+    --warning: 250 204 21;
+    --danger: 248 113 113;
+  }
+
+  * {
+    border-color: rgb(var(--line));
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-bg text-content font-sans antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Arabic uses Cairo (Inter has no Arabic glyphs). */
+  [dir='rtl'] body,
+  [dir='rtl'] input,
+  [dir='rtl'] select,
+  [dir='rtl'] textarea,
+  [dir='rtl'] button {
+    font-family: 'Cairo', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  /* Keep phone numbers / latin codes readable inside RTL flow. */
+  [dir='rtl'] .ltr-nums {
+    direction: ltr;
+    unicode-bidi: embed;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--muted) / 0.35);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgb(var(--muted) / 0.55);
+    background-clip: content-box;
+  }
+
+  ::selection {
+    background: rgb(var(--primary) / 0.3);
+  }
+}
+
+/* ============================================================
+   Reusable component classes
+   ============================================================ */
+@layer components {
+  .glass {
+    @apply bg-surface/70 backdrop-blur-xl border border-line/70;
+  }
+
+  .card {
+    @apply rounded-2xl bg-surface border border-line/80 shadow-soft;
+  }
+
+  .input {
+    @apply w-full rounded-xl bg-surface-2/70 border border-line px-3.5 py-2.5 text-sm
+      text-content placeholder:text-muted/70 outline-none transition
+      focus:border-primary focus:ring-2 focus:ring-primary/30;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
+      transition-all duration-150 outline-none focus-visible:ring-2 focus-visible:ring-primary/40
+      disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98] select-none;
+  }
+  .btn-primary {
+    @apply btn bg-brand-gradient text-white shadow-glow hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-content hover:bg-surface-2;
+  }
+  .btn-outline {
+    @apply btn border border-line bg-surface text-content hover:bg-surface-2;
+  }
+  .btn-danger {
+    @apply btn bg-danger text-white hover:brightness-110;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+
+  .nav-link {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-muted
+      transition-all duration-150 hover:bg-surface-2 hover:text-content;
+  }
+  .nav-link-active {
+    @apply bg-brand-gradient text-white shadow-glow hover:brightness-100 hover:text-white;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+  .skeleton {
+    @apply relative overflow-hidden bg-surface-2;
+  }
+  .skeleton::after {
+    content: '';
+    @apply absolute inset-0 -translate-x-full animate-shimmer;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgb(var(--content) / 0.06),
+      transparent
+    );
+  }
+}
